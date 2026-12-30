@@ -1,0 +1,19 @@
+---
+- name: Konfigurera den lokala driftmiljön
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Skapa katalog för säkerhetskopior
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../backups"
+        state: directory
+        mode: "0750"
+
+    - name: Slå på backup i konfigurationsfilen och sätt rättigheter
+      ansible.builtin.lineinfile:
+        path: "{{ playbook_dir }}/../config/database.conf"
+        regexp: "^backup_enabled="
+        line: "backup_enabled=true"
+        mode: "0640"
